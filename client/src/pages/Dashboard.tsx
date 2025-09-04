@@ -103,9 +103,11 @@ export default function Dashboard() {
             </thead>
             <tbody className="divide-y divide-border">
               {mockRecentSpins.map((spin) => (
-                <Link key={spin.id} href={`/record/${spin.id}`}>
-                  <RecordRow spin={spin} />
-                </Link>
+                <RecordRow 
+                  key={spin.id} 
+                  spin={spin} 
+                  onClick={() => window.location.href = `/record/${spin.id}`}
+                />
               ))}
             </tbody>
           </table>

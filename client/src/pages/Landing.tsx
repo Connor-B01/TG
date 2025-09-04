@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Section } from "@/components/Section";
 import { CTAButton } from "@/components/CTAButton";
 import { Card } from "@/components/ui/card";
+import logoUrl from "@assets/TrueGroove_Logo_1757007566713.png";
 
 export default function Landing() {
   return (
@@ -10,11 +11,13 @@ export default function Landing() {
       {/* Hero Section */}
       <Section className="min-h-screen flex items-center justify-center relative overflow-hidden">
         <div className="text-center max-w-4xl mx-auto relative z-10">
-          {/* Animated vinyl record background */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-10">
-            <div className="w-96 h-96 rounded-full border-4 border-muted spin-vinyl">
-              <div className="w-full h-full rounded-full bg-gradient-to-br from-primary/20 to-accent/20"></div>
-            </div>
+          {/* Logo */}
+          <div className="mb-8 flex justify-center">
+            <img 
+              src={logoUrl} 
+              alt="TrueGroove Logo" 
+              className="w-32 h-32 sm:w-40 sm:h-40 lg:w-48 lg:h-48 object-contain"
+            />
           </div>
           
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-poppins font-bold mb-6 bg-gradient-to-r from-primary via-accent to-success bg-clip-text text-transparent">

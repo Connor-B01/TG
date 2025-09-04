@@ -4,6 +4,7 @@ import { Menu, X, Sun, Moon, Disc3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "./ThemeProvider";
 import { mockUser, mockDeviceConnected } from "@/data/mock";
+import logoUrl from "@assets/TrueGroove_Logo_1757007566713.png";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -24,10 +25,12 @@ export function Navbar() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2" data-testid="link-home">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-              <Disc3 className="w-4 h-4 text-white" />
-            </div>
+          <Link href="/" className="flex items-center space-x-3" data-testid="link-home">
+            <img 
+              src={logoUrl} 
+              alt="TrueGroove Logo" 
+              className="w-10 h-10 object-contain"
+            />
             <h1 className="text-xl font-poppins font-bold">TrueGroove</h1>
           </Link>
 
