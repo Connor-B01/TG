@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* TrueGroove Brand Colors - Light Theme */
+  --background: hsl(0 0% 98%);
+  --foreground: hsl(0 0% 15%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(0 0% 15%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(0 0% 15%);
+  --primary: hsl(210 100% 62%); /* #3A8DFF Groove Blue */
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(0 0% 96%);
+  --secondary-foreground: hsl(0 0% 25%);
+  --muted: hsl(0 0% 96%);
+  --muted-foreground: hsl(0 0% 45%);
+  --accent: hsl(45 100% 70%); /* #FFD166 Warm Gold */
+  --accent-foreground: hsl(0 0% 15%);
+  --destructive: hsl(353 100% 64%); /* #FF4B5C Vinyl Red */
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(0 0% 85%);
+  --input: hsl(0 0% 95%);
+  --ring: hsl(210 100% 62%);
+  --chart-1: hsl(210 100% 62%);
+  --chart-2: hsl(174 56% 64%); /* #4ECDC4 Mint */
+  --chart-3: hsl(45 100% 70%);
+  --chart-4: hsl(353 100% 64%);
+  --chart-5: hsl(147 78% 42%);
+  --success: hsl(174 56% 64%); /* #4ECDC4 Mint */
+  --warning: hsl(45 100% 70%); /* #FFD166 Warm Gold */
+  --sidebar: hsl(0 0% 100%);
+  --sidebar-foreground: hsl(0 0% 15%);
+  --sidebar-primary: hsl(210 100% 62%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(45 100% 70%);
+  --sidebar-accent-foreground: hsl(0 0% 15%);
+  --sidebar-border: hsl(0 0% 85%);
+  --sidebar-ring: hsl(210 100% 62%);
+  --radius: 12px;
+}
+
+.dark {
+  /* TrueGroove Brand Colors - Dark Theme (Default) */
+  --background: hsl(0 0% 5%); /* #0D0D0D Deep Black */
+  --foreground: hsl(0 0% 95%); /* #F2F2F2 Soft Gray */
+  --card: hsl(0 0% 8%);
+  --card-foreground: hsl(0 0% 95%);
+  --popover: hsl(0 0% 8%);
+  --popover-foreground: hsl(0 0% 95%);
+  --primary: hsl(210 100% 62%); /* #3A8DFF Groove Blue */
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(0 0% 15%);
+  --secondary-foreground: hsl(0 0% 85%);
+  --muted: hsl(0 0% 12%);
+  --muted-foreground: hsl(0 0% 70%);
+  --accent: hsl(45 100% 70%); /* #FFD166 Warm Gold */
+  --accent-foreground: hsl(0 0% 10%);
+  --destructive: hsl(353 100% 64%); /* #FF4B5C Vinyl Red */
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(0 0% 20%);
+  --input: hsl(0 0% 15%);
+  --ring: hsl(210 100% 62%);
+  --chart-1: hsl(210 100% 62%);
+  --chart-2: hsl(174 56% 64%); /* #4ECDC4 Mint */
+  --chart-3: hsl(45 100% 70%);
+  --chart-4: hsl(353 100% 64%);
+  --chart-5: hsl(147 78% 42%);
+  --success: hsl(174 56% 64%); /* #4ECDC4 Mint */
+  --warning: hsl(45 100% 70%); /* #FFD166 Warm Gold */
+  --sidebar: hsl(0 0% 8%);
+  --sidebar-foreground: hsl(0 0% 95%);
+  --sidebar-primary: hsl(210 100% 62%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(0 0% 15%);
+  --sidebar-accent-foreground: hsl(210 100% 62%);
+  --sidebar-border: hsl(0 0% 20%);
+  --sidebar-ring: hsl(210 100% 62%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-poppins;
+  }
+}
+
+@layer utilities {
+  .font-poppins {
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Custom animations */
+@keyframes pulse-score {
+  0%, 100% { 
+    transform: scale(1); 
+  }
+  50% { 
+    transform: scale(1.05); 
+  }
+}
+
+.pulse-score {
+  animation: pulse-score 2s infinite;
+}
+
+@keyframes spin-vinyl {
+  from { 
+    transform: rotate(0deg); 
+  }
+  to { 
+    transform: rotate(360deg); 
+  }
+}
+
+.spin-vinyl {
+  animation: spin-vinyl 20s linear infinite;
+}
+
+@keyframes skeleton-loading {
+  0% { 
+    opacity: 1; 
+  }
+  50% { 
+    opacity: 0.4; 
+  }
+  100% { 
+    opacity: 1; 
+  }
+}
+
+.skeleton {
+  animation: skeleton-loading 2s ease-in-out infinite;
+  background: linear-gradient(90deg, 
+    hsl(var(--muted)) 25%, 
+    hsl(var(--muted) / 0.5) 50%, 
+    hsl(var(--muted)) 75%);
+  background-size: 200% 100%;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}

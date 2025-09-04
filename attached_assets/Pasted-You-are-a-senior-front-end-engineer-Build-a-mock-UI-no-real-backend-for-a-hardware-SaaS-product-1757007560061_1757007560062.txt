@@ -1,0 +1,107 @@
+You are a senior front-end engineer. Build a mock UI (no real backend) for a hardware + SaaS product called TrueGroove: a clip-on vinyl diagnostic device that scores record fidelity and gamifies listening.
+
+Tech stack: React + Vite + Tailwind CSS. Use Recharts for charts and lucide-react for icons. Dark theme by default. Mobile-first and fully responsive.
+
+Brand:
+
+Colors: Deep Black #0D0D0D (bg), Groove Blue #3A8DFF (primary), Warm Gold #FFD166 (premium accent), Soft Gray #F2F2F2 (surface), Vinyl Red #FF4B5C (alerts), Mint #4ECDC4 (success).
+
+Fonts: Headings = Poppins, Body = Inter.
+
+Style: clean cards, rounded-2xl, soft shadows, circular motifs (records).
+
+Routes & pages:
+
+Landing /
+
+Hero: product name, tagline “Every Spin Has a Score.”
+
+CTAs: “Get the App”, “See How It Works”.
+
+How-it-works strip: Stylus → App → Cloud → Vinyl Score.
+
+Feature cards: Objective analysis, Gamification, Collection/Discogs integration (mock).
+
+Dashboard /dashboard
+
+Top bar: logo, device status (“Device connected”), profile chip.
+
+ScoreGauge (0–100) big and centered.
+
+Sub-score cards: Wow/Flutter, Noise (SNR), FR Deviation, Clicks/Pops, Stereo Balance, Distortion (mock values + trend arrows).
+
+Recent Spins table (album, pressing, date, score, badge).
+
+Record Detail /record/:id
+
+Header: album art placeholder, pressing info, last score.
+
+Charts: Line (FR Deviation dB vs kHz), Bar (Clicks/Pops per min), small sparkline (Wow/Flutter over time).
+
+Tips panel: e.g., “Slight HF roll-off; consider stylus clean.”
+
+Community /community
+
+Leaderboards: Friends / Global tabs; rank, avatar, total plays, avg score, best record.
+
+Badges /badges
+
+Grid of badge cards: Perfect Pressing, Quiet Groove, No-Skip Week, etc. (locked/unlocked states).
+
+Vinyl Wrapped /wrapped
+
+Shareable summary: total spins, top artist, highest score, improvement trend, badges earned. “Export” button (fake).
+
+Connect /connect
+
+Stepper: Pair over Wi-Fi → Test signal → Ready. Show fake success.
+
+Settings /settings
+
+Profile, plan (Free vs Plus), integrations (Discogs toggle), theme switch.
+
+Components (in /src/components):
+
+ScoreGauge.tsx (radial gauge 0–100 with bands red→yellow→mint).
+
+SubscoreCard.tsx (metric, value, trend arrow, tooltip).
+
+BadgeCard.tsx (icon, name, requirement, locked overlay).
+
+RecordRow.tsx (row for tables).
+
+Navbar.tsx and Sidebar.tsx (collapsible on mobile).
+
+Section.tsx (padded container), CTAButton.tsx (blue gradient hover).
+
+Mock data (/src/mock.ts):
+
+User, subscription plan, deviceConnected flag.
+
+Arrays for recentSpins, subscores, frDeviation (generate simple arrays).
+
+Use these everywhere; no real API calls.
+
+Behavior (mock only):
+
+Toasters for “Connected”, “Spin analyzed”, “Badge earned”.
+
+Skeleton loaders for charts/tables.
+
+Accessible: aria labels, focus outlines, alt text for album art.
+
+Nice-to-have:
+
+“Share score” modal that exports the score card as PNG (fake).
+
+Paywall modal for TrueGroove Plus features (deeper charts).
+
+Dark (default) / Light theme toggle.
+
+Deliverables:
+
+Runnable Replit project with clean file structure.
+
+README.md with install/run instructions and screenshots.
+
+Polished visuals matching the brand palette above.
