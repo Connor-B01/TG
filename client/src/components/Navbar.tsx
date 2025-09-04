@@ -24,7 +24,7 @@ export function Navbar() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2 -ml-4 sm:-ml-6 lg:-ml-8" data-testid="link-home">
+          <Link href="/" className="flex items-center space-x-2 -ml-8 sm:-ml-10 lg:-ml-12" data-testid="link-home">
             <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
               <Disc3 className="w-4 h-4 text-white" />
             </div>
