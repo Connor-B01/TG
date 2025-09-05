@@ -1,4 +1,4 @@
-import { Lock, Award, VolumeOff, CalendarCheck, Disc3, Zap, Headphones, Crown } from "lucide-react";
+import { Award, VolumeOff, CalendarCheck, Disc3, Zap, Headphones, Crown } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -73,11 +73,6 @@ export function BadgeCard({ badge, className }: BadgeCardProps) {
       )}
       data-testid={`card-badge-${badge.id}`}
     >
-      {!badge.unlocked && (
-        <div className="absolute inset-0 bg-background/60 flex items-center justify-center">
-          <Lock className="w-8 h-8 text-muted-foreground" data-testid="icon-badge-locked" />
-        </div>
-      )}
       
       <div className={cn("w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center", colors.icon)}>
         <IconComponent className="w-8 h-8" />
