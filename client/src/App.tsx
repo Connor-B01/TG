@@ -11,7 +11,6 @@ import RecordDetail from "@/pages/RecordDetail";
 import Community from "@/pages/Community";
 import Library from "@/pages/Library";
 import Comparison from "@/pages/Comparison";
-import Badges from "@/pages/Badges";
 import VinylWrapped from "@/pages/VinylWrapped";
 import Connect from "@/pages/Connect";
 import Settings from "@/pages/Settings";
@@ -29,7 +28,6 @@ function Router() {
           <Route path="/community" component={Community} />
           <Route path="/library" component={Library} />
           <Route path="/compare/:album" component={Comparison} />
-          <Route path="/badges" component={Badges} />
           <Route path="/wrapped" component={VinylWrapped} />
           <Route path="/connect" component={Connect} />
           <Route path="/settings" component={Settings} />

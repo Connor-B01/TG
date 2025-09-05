@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Crown, CheckCircle } from "lucide-react";
+import { Crown, CheckCircle, Award } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { mockFriendsLeaderboard, mockGlobalLeaderboard } from "@/data/mock";
+import { BadgeCard } from "@/components/BadgeCard";
+import { mockFriendsLeaderboard, mockGlobalLeaderboard, mockBadges } from "@/data/mock";
 
 export default function Community() {
   return (
@@ -15,11 +16,11 @@ export default function Community() {
         </p>
       </div>
 
-      {/* Leaderboard */}
+      {/* Community Content */}
       <Card className="rounded-2xl border border-border overflow-hidden">
         <Tabs defaultValue="friends" className="w-full">
           <div className="border-b border-border">
-            <TabsList className="grid w-full grid-cols-2 bg-transparent h-auto p-0">
+            <TabsList className="grid w-full grid-cols-3 bg-transparent h-auto p-0">
               <TabsTrigger 
                 value="friends" 
                 className="px-6 py-4 font-medium rounded-none data-[state=active]:bg-primary/10 data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary"
@@ -33,6 +34,13 @@ export default function Community() {
                 data-testid="tab-global"
               >
                 Global
+              </TabsTrigger>
+              <TabsTrigger 
+                value="badges" 
+                className="px-6 py-4 font-medium rounded-none data-[state=active]:bg-primary/10 data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary"
+                data-testid="tab-badges"
+              >
+                Badges
               </TabsTrigger>
             </TabsList>
           </div>
@@ -129,6 +137,37 @@ export default function Community() {
                       </div>
                     </div>
                   </div>
+                ))}
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="badges" className="mt-0">
+            <div className="p-6">
+              {/* Badge Progress */}
+              <div className="mb-8">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-xl font-poppins font-semibold flex items-center gap-2">
+                    <Award className="w-5 h-5 text-primary" />
+                    Badge Collection
+                  </h2>
+                  <span className="text-muted-foreground" data-testid="text-badge-progress">
+                    {mockBadges.filter(badge => badge.unlocked).length} / {mockBadges.length} badges earned
+                  </span>
+                </div>
+                <div className="w-full bg-muted rounded-full h-3">
+                  <div 
+                    className="bg-gradient-to-r from-primary to-success h-3 rounded-full transition-all duration-1000"
+                    style={{ width: `${(mockBadges.filter(badge => badge.unlocked).length / mockBadges.length) * 100}%` }}
+                    data-testid="progress-badges"
+                  />
+                </div>
+              </div>
+
+              {/* Badge Grid */}
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                {mockBadges.map((badge) => (
+                  <BadgeCard key={badge.id} badge={badge} />
                 ))}
               </div>
             </div>

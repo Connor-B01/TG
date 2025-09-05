@@ -15,7 +15,6 @@ export function Navbar() {
     { name: 'Dashboard', href: '/dashboard', current: location === '/dashboard' },
     { name: 'Community', href: '/community', current: location === '/community' },
     { name: 'Library', href: '/library', current: location === '/library' },
-    { name: 'Badges', href: '/badges', current: location === '/badges' },
     { name: 'Wrapped', href: '/wrapped', current: location === '/wrapped' },
     { name: 'Settings', href: '/settings', current: location === '/settings' },
   ];
