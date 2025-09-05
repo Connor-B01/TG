@@ -47,7 +47,7 @@ export default function Settings() {
           <div className="flex items-center justify-between p-4 bg-muted/20 rounded-xl">
             <div>
               <h3 className="font-medium" data-testid="text-plan-name">
-                TrueGroove {mockUser.plan === 'free' ? 'Free' : 'Plus'}
+                TrueGroove {mockUser.plan === 'free' ? 'Lite' : 'Plus'}
               </h3>
               <p className="text-sm text-muted-foreground">
                 {mockUser.plan === 'free' ? 'Basic fidelity analysis' : 'Advanced analytics and features'}
