@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useRoute } from "wouter";
-import { Lightbulb, Info, CheckCircle, Share } from "lucide-react";
+import { useRoute, Link } from "wouter";
+import { Lightbulb, Info, CheckCircle, Share, Plus, Heart, BarChart3 } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -16,10 +16,22 @@ import {
 export default function RecordDetail() {
   const [match, params] = useRoute("/record/:id");
   const [shareModalOpen, setShareModalOpen] = useState(false);
+  const [isInCollection, setIsInCollection] = useState(false);
+  const [isInWishlist, setIsInWishlist] = useState(false);
   
   if (!match) return null;
 
   const record = mockCurrentRecord; // In a real app, would fetch by params.id
+
+  const handleAddToCollection = () => {
+    setIsInCollection(!isInCollection);
+    // In a real app, would make API call to add/remove from collection
+  };
+
+  const handleAddToWishlist = () => {
+    setIsInWishlist(!isInWishlist);
+    // In a real app, would make API call to add/remove from wishlist
+  };
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -66,7 +78,39 @@ export default function RecordDetail() {
             </div>
           </div>
           
-          <Dialog open={shareModalOpen} onOpenChange={setShareModalOpen}>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <Button 
+              onClick={handleAddToCollection}
+              variant={isInCollection ? "secondary" : "outline"}
+              className="rounded-xl"
+              data-testid="button-add-collection"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              {isInCollection ? "In Collection" : "Add to Collection"}
+            </Button>
+            
+            <Button 
+              onClick={handleAddToWishlist}
+              variant={isInWishlist ? "secondary" : "outline"}
+              className="rounded-xl"
+              data-testid="button-add-wishlist"
+            >
+              <Heart className={`w-4 h-4 mr-2 ${isInWishlist ? 'fill-current' : ''}`} />
+              {isInWishlist ? "In Wishlist" : "Add to Wishlist"}
+            </Button>
+            
+            <Link href={`/compare/${encodeURIComponent(record.title)}`}>
+              <Button 
+                variant="outline"
+                className="rounded-xl"
+                data-testid="button-compare"
+              >
+                <BarChart3 className="w-4 h-4 mr-2" />
+                Compare Pressings
+              </Button>
+            </Link>
+            
+            <Dialog open={shareModalOpen} onOpenChange={setShareModalOpen}>
             <DialogTrigger asChild>
               <Button className="bg-primary text-primary-foreground px-6 py-3 rounded-2xl font-poppins font-semibold hover:bg-primary/90 transition-colors" data-testid="button-share-score">
                 <Share className="w-4 h-4 mr-2" />
@@ -96,6 +140,7 @@ export default function RecordDetail() {
               </div>
             </DialogContent>
           </Dialog>
+          </div>
         </div>
       </Card>
 

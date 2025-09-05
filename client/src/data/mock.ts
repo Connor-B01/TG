@@ -383,3 +383,176 @@ export const mockWowFlutterData = [
   { time: 150, value: 0.09 },
   { time: 180, value: 0.12 }
 ];
+
+// Mock Collection and Wishlist Data
+export interface CollectionItem {
+  id: string;
+  albumTitle: string;
+  artist: string;
+  pressing: string;
+  score?: number;
+  plays: number;
+  artwork?: string;
+  addedAt: string;
+}
+
+export interface WishlistItem {
+  id: string;
+  albumTitle: string;
+  artist: string;
+  pressing?: string;
+  priority: 'low' | 'medium' | 'high';
+  notes?: string;
+  artwork?: string;
+  addedAt: string;
+}
+
+export const mockCollection: CollectionItem[] = [
+  {
+    id: '1',
+    albumTitle: 'Abbey Road',
+    artist: 'The Beatles',
+    pressing: '2019 Remaster',
+    score: 87,
+    plays: 23,
+    artwork: 'https://upload.wikimedia.org/wikipedia/en/4/42/Beatles_-_Abbey_Road.jpg',
+    addedAt: '2024-01-15'
+  },
+  {
+    id: '2',
+    albumTitle: 'Dark Side of the Moon',
+    artist: 'Pink Floyd',
+    pressing: '1973 Original',
+    score: 74,
+    plays: 18,
+    artwork: 'https://upload.wikimedia.org/wikipedia/en/3/3b/Dark_Side_of_the_Moon.png',
+    addedAt: '2024-01-10'
+  },
+  {
+    id: '3',
+    albumTitle: 'Random Access Memories',
+    artist: 'Daft Punk',
+    pressing: '2013 First Press',
+    score: 92,
+    plays: 15,
+    artwork: 'https://upload.wikimedia.org/wikipedia/en/a/a7/Random_Access_Memories.jpg',
+    addedAt: '2024-01-08'
+  },
+  {
+    id: '4',
+    albumTitle: 'Kind of Blue',
+    artist: 'Miles Davis',
+    pressing: '1959 Original',
+    score: 96,
+    plays: 8,
+    artwork: 'https://upload.wikimedia.org/wikipedia/en/9/9c/MilesDavisKindofBlue.jpg',
+    addedAt: '2024-01-05'
+  }
+];
+
+export const mockWishlist: WishlistItem[] = [
+  {
+    id: '1',
+    albumTitle: 'Pet Sounds',
+    artist: 'The Beach Boys',
+    pressing: '1966 Mono Original',
+    priority: 'high',
+    notes: 'Looking for a clean original pressing',
+    artwork: 'https://upload.wikimedia.org/wikipedia/en/b/bb/PetSoundsCover.jpg',
+    addedAt: '2024-01-20'
+  },
+  {
+    id: '2',
+    albumTitle: 'Rumours',
+    artist: 'Fleetwood Mac',
+    pressing: '1977 First Press',
+    priority: 'medium',
+    notes: 'Need to find a copy without surface noise',
+    artwork: 'https://upload.wikimedia.org/wikipedia/en/f/fb/FMacRumours.PNG',
+    addedAt: '2024-01-18'
+  },
+  {
+    id: '3',
+    albumTitle: 'The Wall',
+    artist: 'Pink Floyd',
+    pressing: '1979 Original',
+    priority: 'low',
+    notes: '',
+    artwork: 'https://upload.wikimedia.org/wikipedia/en/1/13/PinkFloydWallCoverOriginalNoText.jpg',
+    addedAt: '2024-01-12'
+  }
+];
+
+// Mock comparison data for different pressings
+export interface PressingComparison {
+  albumTitle: string;
+  artist: string;
+  pressings: {
+    id: string;
+    name: string;
+    score: number;
+    wowFlutter: number;
+    snr: number;
+    frDeviation: number;
+    clicksPops: number;
+    stereoBalance: number;
+    thd: number;
+    plays: number;
+    addedDate: string;
+  }[];
+  artwork?: string;
+}
+
+export const mockPressingComparisons: PressingComparison[] = [
+  {
+    albumTitle: 'Abbey Road',
+    artist: 'The Beatles',
+    artwork: 'https://upload.wikimedia.org/wikipedia/en/4/42/Beatles_-_Abbey_Road.jpg',
+    pressings: [
+      {
+        id: '1',
+        name: '1969 Original UK',
+        score: 74,
+        wowFlutter: 0.15,
+        snr: 65,
+        frDeviation: 2.8,
+        clicksPops: 4.2,
+        stereoBalance: 0.3,
+        thd: 1.1,
+        plays: 12,
+        addedDate: '2024-01-08'
+      },
+      {
+        id: '2',
+        name: '2019 Remaster',
+        score: 87,
+        wowFlutter: 0.09,
+        snr: 72,
+        frDeviation: 1.8,
+        clicksPops: 1.5,
+        stereoBalance: 0.1,
+        thd: 0.6,
+        plays: 23,
+        addedDate: '2024-01-15'
+      },
+      {
+        id: '3',
+        name: 'MFSL Half-Speed',
+        score: 91,
+        wowFlutter: 0.06,
+        snr: 78,
+        frDeviation: 1.2,
+        clicksPops: 0.8,
+        stereoBalance: 0.05,
+        thd: 0.4,
+        plays: 5,
+        addedDate: '2024-01-22'
+      }
+    ]
+  }
+];
+
+export const getUserCollection = () => mockCollection;
+export const getUserWishlist = () => mockWishlist;
+export const getPressingComparison = (albumTitle: string) => 
+  mockPressingComparisons.find(comp => comp.albumTitle === albumTitle);
