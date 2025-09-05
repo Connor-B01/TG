@@ -29,7 +29,7 @@ export default function Landing() {
             The first clip-on vinyl diagnostic device that scores record fidelity and gamifies your listening experience.
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex justify-center">
             <CTAButton 
               variant="primary" 
               size="lg"
@@ -37,15 +37,6 @@ export default function Landing() {
             >
               Get the App
             </CTAButton>
-            <Link href="/dashboard">
-              <CTAButton 
-                variant="secondary" 
-                size="lg"
-                testId="button-see-how-it-works"
-              >
-                See How It Works
-              </CTAButton>
-            </Link>
           </div>
         </div>
       </Section>
