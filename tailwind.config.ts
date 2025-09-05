@@ -100,6 +100,10 @@ export default {
           from: { transform: "rotate(0deg)" },
           to: { transform: "rotate(360deg)" },
         },
+        "spin-vinyl-medium": {
+          from: { transform: "rotate(0deg)" },
+          to: { transform: "rotate(360deg)" },
+        },
         "wobble-needle": {
           "0%, 100%": { transform: "rotate(-2deg)" },
           "50%": { transform: "rotate(2deg)" },
@@ -130,6 +134,7 @@ export default {
         "pulse-score": "pulse-score 2s infinite",
         "spin-vinyl": "spin-vinyl 20s linear infinite",
         "spin-vinyl-fast": "spin-vinyl-fast 2s linear infinite",
+        "spin-vinyl-medium": "spin-vinyl-medium 4s linear infinite",
         "wobble-needle": "wobble-needle 3s ease-in-out infinite",
         "vinyl-lift": "vinyl-lift 0.3s ease-out forwards",
         "score-bounce": "score-bounce 1s ease-in-out",

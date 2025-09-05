@@ -27,7 +27,7 @@ export function AlbumArt({
   
   return (
     <div className={cn(
-      "relative rounded-full overflow-hidden flex-shrink-0 hover:animate-spin-vinyl-fast transition-all duration-300",
+      "relative rounded-full overflow-hidden flex-shrink-0 hover:animate-spin-vinyl-medium transition-all duration-300",
       sizeClasses[size],
       vinylClasses,
       className

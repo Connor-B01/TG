@@ -145,6 +145,19 @@
   animation: spin-vinyl-fast 2s linear infinite;
 }
 
+@keyframes spin-vinyl-medium {
+  from { 
+    transform: rotate(0deg); 
+  }
+  to { 
+    transform: rotate(360deg); 
+  }
+}
+
+.spin-vinyl-medium {
+  animation: spin-vinyl-medium 4s linear infinite;
+}
+
 @keyframes wobble-needle {
   0%, 100% { 
     transform: rotate(-2deg); 
