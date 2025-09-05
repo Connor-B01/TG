@@ -78,10 +78,14 @@ export default function Settings() {
                   <p className="text-sm text-muted-foreground">Auto-identify your records</p>
                 </div>
               </div>
-              <Switch 
-                checked={true} 
-                data-testid="switch-discogs-integration"
-              />
+              <Button 
+                variant="outline"
+                size="sm"
+                className="rounded-xl"
+                data-testid="button-link-discogs"
+              >
+                Link Account
+              </Button>
             </div>
           </div>
         </Card>
