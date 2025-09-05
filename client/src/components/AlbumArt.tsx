@@ -55,7 +55,7 @@ export function AlbumArt({
             showVinylEffects && "vinyl-grooves"
           )}>
             <Disc3 className={cn(
-              "text-primary",
+              "text-primary flex-shrink-0",
               size === 'sm' && "w-6 h-6",
               size === 'md' && "w-8 h-8", 
               size === 'lg' && "w-12 h-12",
@@ -67,11 +67,11 @@ export function AlbumArt({
       ) : (
         /* No artwork - show vinyl disc placeholder */
         <div className={cn(
-          "w-full h-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center",
+          "absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center",
           showVinylEffects && "vinyl-grooves"
         )}>
           <Disc3 className={cn(
-            "text-primary",
+            "text-primary flex-shrink-0",
             size === 'sm' && "w-6 h-6",
             size === 'md' && "w-8 h-8",
             size === 'lg' && "w-12 h-12", 
