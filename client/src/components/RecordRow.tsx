@@ -1,5 +1,5 @@
-import { Disc3 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { AlbumArt } from "@/components/AlbumArt";
 import { cn } from "@/lib/utils";
 import type { RecentSpin } from "@/data/mock";
 
@@ -44,12 +44,12 @@ export function RecordRow({ spin, onClick, className }: RecordRowProps) {
     >
       <td className="px-6 py-4">
         <div className="flex items-center space-x-3">
-          <div className={cn(
-            "w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 bg-gradient-to-br vinyl-lift cursor-pointer",
-            getAlbumGradient(spin.score)
-          )}>
-            <Disc3 className="w-6 h-6 text-primary spin-vinyl" />
-          </div>
+          <AlbumArt 
+            artwork={spin.artwork}
+            albumName={spin.album}
+            size="sm"
+            showVinylEffects={true}
+          />
           <div>
             <div className="font-medium" data-testid={`text-album-${spin.id}`}>
               {spin.album}

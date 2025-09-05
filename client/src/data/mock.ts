@@ -27,6 +27,7 @@ export interface RecentSpin {
   score: number;
   badge: string;
   badgeColor: 'success' | 'primary' | 'warning' | 'destructive';
+  artwork?: string;
 }
 
 export interface Badge {
@@ -60,6 +61,7 @@ export interface CurrentRecord {
   lastScore: number;
   avgScore: number;
   plays: number;
+  artwork?: string;
 }
 
 export interface VinylWrapped {
@@ -157,7 +159,8 @@ export const mockRecentSpins: RecentSpin[] = [
     date: '2 hours ago',
     score: 87,
     badge: 'Perfect Spin',
-    badgeColor: 'success'
+    badgeColor: 'success',
+    artwork: 'https://upload.wikimedia.org/wikipedia/en/4/42/Beatles_-_Abbey_Road.jpg'
   },
   {
     id: '2',
@@ -167,7 +170,8 @@ export const mockRecentSpins: RecentSpin[] = [
     date: '1 day ago',
     score: 74,
     badge: 'Vintage',
-    badgeColor: 'warning'
+    badgeColor: 'warning',
+    artwork: 'https://upload.wikimedia.org/wikipedia/en/3/3b/Dark_Side_of_the_Moon.png'
   },
   {
     id: '3',
@@ -177,7 +181,8 @@ export const mockRecentSpins: RecentSpin[] = [
     date: '3 days ago',
     score: 92,
     badge: 'Audiophile',
-    badgeColor: 'primary'
+    badgeColor: 'primary',
+    artwork: 'https://upload.wikimedia.org/wikipedia/en/a/a7/Random_Access_Memories.jpg'
   },
   {
     id: '4',
@@ -187,7 +192,8 @@ export const mockRecentSpins: RecentSpin[] = [
     date: '1 week ago',
     score: 96,
     badge: 'Legendary',
-    badgeColor: 'success'
+    badgeColor: 'success',
+    artwork: 'https://upload.wikimedia.org/wikipedia/en/9/9c/MilesDavisKindofBlue.jpg'
   },
   {
     id: '5',
@@ -197,7 +203,8 @@ export const mockRecentSpins: RecentSpin[] = [
     date: '2 weeks ago',
     score: 82,
     badge: 'Classic',
-    badgeColor: 'primary'
+    badgeColor: 'primary',
+    artwork: 'https://upload.wikimedia.org/wikipedia/en/f/fb/FMacRumours.PNG'
   }
 ];
 
@@ -330,7 +337,8 @@ export const mockCurrentRecord: CurrentRecord = {
   pressing: '2019 Remaster',
   lastScore: 87,
   avgScore: 84.2,
-  plays: 23
+  plays: 23,
+  artwork: 'https://upload.wikimedia.org/wikipedia/en/4/42/Beatles_-_Abbey_Road.jpg'
 };
 
 export const mockVinylWrapped: VinylWrapped = {

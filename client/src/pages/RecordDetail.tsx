@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useRoute } from "wouter";
-import { Disc3, Lightbulb, Info, CheckCircle, Share } from "lucide-react";
+import { Lightbulb, Info, CheckCircle, Share } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { AlbumArt } from "@/components/AlbumArt";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import {
   mockCurrentRecord,
@@ -25,9 +26,14 @@ export default function RecordDetail() {
       {/* Record Header */}
       <Card className="rounded-2xl border border-border p-6 mb-8">
         <div className="flex flex-col md:flex-row md:items-center md:space-x-6">
-          {/* Album art placeholder */}
-          <div className="w-24 h-24 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mb-4 md:mb-0 flex-shrink-0 vinyl-lift cursor-pointer vinyl-grooves">
-            <Disc3 className="w-12 h-12 md:w-16 md:h-16 text-primary hover:spin-vinyl-fast transition-all duration-300" />
+          {/* Album art */}
+          <div className="mb-4 md:mb-0">
+            <AlbumArt 
+              artwork={record.artwork}
+              albumName={record.title}
+              size="xl"
+              showVinylEffects={true}
+            />
           </div>
           
           <div className="flex-1">

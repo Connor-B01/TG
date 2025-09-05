@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import { ScoreGauge } from "@/components/ScoreGauge";
 import { SubscoreCard } from "@/components/SubscoreCard";
+import { AlbumArt } from "@/components/AlbumArt";
 import { RecordRow } from "@/components/RecordRow";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -61,6 +62,14 @@ export default function Dashboard() {
       <div className="text-center mb-12">
         <div className="mb-4">
           <ScoreGauge score={mockCurrentScore} />
+        </div>
+        <div className="flex justify-center mb-4">
+          <AlbumArt 
+            artwork={mockCurrentRecord.artwork}
+            albumName={mockCurrentRecord.title}
+            size="lg"
+            showVinylEffects={true}
+          />
         </div>
         <h2 className="text-2xl font-poppins font-bold mt-4 mb-2 hover:text-primary transition-colors duration-300 cursor-default" data-testid="text-current-album">
           {mockCurrentRecord.title}
