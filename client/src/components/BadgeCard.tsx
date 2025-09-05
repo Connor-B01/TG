@@ -67,7 +67,7 @@ export function BadgeCard({ badge, className }: BadgeCardProps) {
   return (
     <Card 
       className={cn(
-        "rounded-2xl border-2 p-6 text-center relative overflow-hidden transition-all hover:shadow-lg vinyl-lift",
+        "rounded-2xl border-2 p-6 text-center relative overflow-hidden transition-all hover:shadow-lg vinyl-lift flex flex-col h-full",
         colors.card,
         className
       )}
@@ -82,12 +82,12 @@ export function BadgeCard({ badge, className }: BadgeCardProps) {
         {badge.name}
       </h3>
       
-      <p className="text-sm text-muted-foreground mb-3" data-testid={`text-badge-description-${badge.id}`}>
+      <p className="text-sm text-muted-foreground mb-3 flex-grow" data-testid={`text-badge-description-${badge.id}`}>
         {badge.description}
       </p>
       
       <Badge 
-        className={cn("text-xs font-medium", colors.badge)}
+        className={cn("text-xs font-medium mt-auto", colors.badge)}
         data-testid={`badge-status-${badge.id}`}
       >
         {badge.unlocked ? (
