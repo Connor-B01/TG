@@ -80,10 +80,12 @@ export default function Settings() {
                 </div>
               </div>
               <Button 
-                className="rounded-xl bg-[#ff5722] hover:bg-[#e64a19] text-white border-0 px-4 py-2 font-medium transition-all duration-200 hover:shadow-md"
+                variant="outline"
+                size="sm"
+                className="rounded-xl border-primary/20 hover:bg-primary/10 hover:border-primary/40 text-foreground transition-all duration-200"
                 data-testid="button-link-discogs"
               >
-                <SiDiscogs className="w-4 h-4 mr-2" />
+                <SiDiscogs className="w-4 h-4 mr-2 text-primary" />
                 Link Account
               </Button>
             </div>
