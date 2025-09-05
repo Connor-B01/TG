@@ -51,11 +51,11 @@ export function AlbumArt({
           />
           {/* Fallback disc icon (hidden by default) */}
           <div className={cn(
-            "absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center hidden",
+            "absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 grid place-items-center hidden",
             showVinylEffects && "vinyl-grooves"
           )}>
             <Disc3 className={cn(
-              "text-primary z-10",
+              "text-primary",
               size === 'sm' && "w-5 h-5",
               size === 'md' && "w-7 h-7", 
               size === 'lg' && "w-10 h-10",
@@ -67,11 +67,11 @@ export function AlbumArt({
       ) : (
         /* No artwork - show vinyl disc placeholder */
         <div className={cn(
-          "w-full h-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center relative",
+          "w-full h-full bg-gradient-to-br from-primary/20 to-accent/20 grid place-items-center",
           showVinylEffects && "vinyl-grooves"
         )}>
           <Disc3 className={cn(
-            "text-primary z-10",
+            "text-primary",
             size === 'sm' && "w-5 h-5",
             size === 'md' && "w-7 h-7",
             size === 'lg' && "w-10 h-10", 
