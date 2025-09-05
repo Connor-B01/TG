@@ -35,10 +35,6 @@ export function AlbumArt({
       {/* Vinyl record border effect */}
       <div className="absolute inset-0 rounded-full border-2 border-muted/30 z-10"></div>
       
-      {/* Inner groove rings for vinyl effect */}
-      <div className="absolute inset-1 rounded-full border border-muted/20 z-10"></div>
-      <div className="absolute inset-2 rounded-full border border-muted/10 z-10"></div>
-      
       {artwork ? (
         <>
           {/* Album artwork */}
