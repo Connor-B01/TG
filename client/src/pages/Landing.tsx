@@ -103,7 +103,7 @@ export default function Landing() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Feature 1: Objective Analysis */}
           <Card className="rounded-2xl p-8 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 border border-border">
-            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6">
+            <div className="w-12 h-12 mx-auto rounded-full bg-primary/10 flex items-center justify-center mb-6">
               <Activity className="w-6 h-6 text-primary" />
             </div>
             <h3 className="text-xl font-poppins font-semibold mb-4">Objective Analysis</h3>
@@ -128,7 +128,7 @@ export default function Landing() {
 
           {/* Feature 2: Gamification */}
           <Card className="rounded-2xl p-8 hover:shadow-xl hover:shadow-accent/10 transition-all duration-300 border border-border">
-            <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mb-6">
+            <div className="w-12 h-12 mx-auto rounded-full bg-accent/10 flex items-center justify-center mb-6">
               <Trophy className="w-6 h-6 text-accent" />
             </div>
             <h3 className="text-xl font-poppins font-semibold mb-4">Level Up Your Listening</h3>
@@ -153,7 +153,7 @@ export default function Landing() {
 
           {/* Feature 3: Collection Integration */}
           <Card className="rounded-2xl p-8 hover:shadow-xl hover:shadow-success/10 transition-all duration-300 border border-border">
-            <div className="w-12 h-12 rounded-full bg-success/10 flex items-center justify-center mb-6">
+            <div className="w-12 h-12 mx-auto rounded-full bg-success/10 flex items-center justify-center mb-6">
               <Database className="w-6 h-6 text-success" />
             </div>
             <h3 className="text-xl font-poppins font-semibold mb-4">Discogs Integration</h3>
