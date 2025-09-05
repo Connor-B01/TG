@@ -49,22 +49,8 @@ export function Navbar() {
             ))}
           </div>
 
-          {/* User Profile & Theme Toggle */}
+          {/* User Profile */}
           <div className="flex items-center space-x-4">
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={toggleTheme}
-              className="rounded-xl"
-              data-testid="button-theme-toggle"
-              aria-label="Toggle theme"
-            >
-              {theme === "dark" ? (
-                <Sun className="w-4 h-4" />
-              ) : (
-                <Moon className="w-4 h-4" />
-              )}
-            </Button>
             
             <Link
               href="/settings"
