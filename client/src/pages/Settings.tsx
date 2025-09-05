@@ -1,4 +1,5 @@
 import { Database, Palette, Crown, Edit } from "lucide-react";
+import { SiDiscogs } from "react-icons/si";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -79,11 +80,10 @@ export default function Settings() {
                 </div>
               </div>
               <Button 
-                variant="outline"
-                size="sm"
-                className="rounded-xl"
+                className="rounded-xl bg-[#ff5722] hover:bg-[#e64a19] text-white border-0 px-4 py-2 font-medium transition-all duration-200 hover:shadow-md"
                 data-testid="button-link-discogs"
               >
+                <SiDiscogs className="w-4 h-4 mr-2" />
                 Link Account
               </Button>
             </div>
