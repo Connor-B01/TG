@@ -103,9 +103,6 @@ export default function Settings() {
                 </div>
                 <div>
                   <h3 className="font-medium">Dark Mode</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Easier on the eyes for long sessions
-                  </p>
                 </div>
               </div>
               <Switch 
