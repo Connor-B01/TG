@@ -49,36 +49,26 @@ export function AlbumArt({
               target.nextElementSibling?.classList.remove('hidden');
             }}
           />
-          {/* Fallback disc icon (hidden by default) */}
-          <div className={cn(
-            "absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 grid place-items-center hidden",
-            showVinylEffects && "vinyl-grooves"
-          )}>
-            <Disc3 className={cn(
-              "text-primary",
-              size === 'sm' && "w-5 h-5",
-              size === 'md' && "w-7 h-7", 
-              size === 'lg' && "w-10 h-10",
-              size === 'xl' && "w-14 h-14",
+          {/* Fallback vinyl record (hidden by default) */}
+          <img 
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3CradialGradient id='vinyl' cx='50%25' cy='50%25'%3E%3Cstop offset='0%25' stop-color='%23000'/%3E%3Cstop offset='15%25' stop-color='%23111'/%3E%3Cstop offset='30%25' stop-color='%23000'/%3E%3Cstop offset='45%25' stop-color='%23111'/%3E%3Cstop offset='60%25' stop-color='%23000'/%3E%3Cstop offset='75%25' stop-color='%23111'/%3E%3Cstop offset='90%25' stop-color='%23000'/%3E%3Cstop offset='100%25' stop-color='%23111'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='100' fill='url(%23vinyl)'/%3E%3Ccircle cx='100' cy='100' r='15' fill='%23000'/%3E%3Ccircle cx='100' cy='100' r='8' fill='%23333'/%3E%3C/svg%3E"
+            alt={`${albumName} - Generic vinyl record`}
+            className={cn(
+              "absolute inset-0 w-full h-full object-cover hidden",
               showVinylEffects && "hover:spin-vinyl-fast transition-all duration-300"
-            )} />
-          </div>
+            )}
+          />
         </>
       ) : (
-        /* No artwork - show vinyl disc placeholder */
-        <div className={cn(
-          "w-full h-full bg-gradient-to-br from-primary/20 to-accent/20 grid place-items-center",
-          showVinylEffects && "vinyl-grooves"
-        )}>
-          <Disc3 className={cn(
-            "text-primary",
-            size === 'sm' && "w-5 h-5",
-            size === 'md' && "w-7 h-7",
-            size === 'lg' && "w-10 h-10", 
-            size === 'xl' && "w-14 h-14",
+        /* No artwork - show vinyl record placeholder */
+        <img 
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3CradialGradient id='vinyl' cx='50%25' cy='50%25'%3E%3Cstop offset='0%25' stop-color='%23000'/%3E%3Cstop offset='15%25' stop-color='%23111'/%3E%3Cstop offset='30%25' stop-color='%23000'/%3E%3Cstop offset='45%25' stop-color='%23111'/%3E%3Cstop offset='60%25' stop-color='%23000'/%3E%3Cstop offset='75%25' stop-color='%23111'/%3E%3Cstop offset='90%25' stop-color='%23000'/%3E%3Cstop offset='100%25' stop-color='%23111'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='100' fill='url(%23vinyl)'/%3E%3Ccircle cx='100' cy='100' r='15' fill='%23000'/%3E%3Ccircle cx='100' cy='100' r='8' fill='%23333'/%3E%3C/svg%3E"
+          alt={`${albumName} - Generic vinyl record`}
+          className={cn(
+            "w-full h-full object-cover",
             showVinylEffects && "spin-vinyl hover:spin-vinyl-fast transition-all duration-300"
-          )} />
-        </div>
+          )}
+        />
       )}
       
       {/* Center hole effect for vinyl records */}
