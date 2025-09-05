@@ -35,48 +35,48 @@ export function RecordRow({ spin, onClick, className }: RecordRowProps) {
   return (
     <tr 
       className={cn(
-        "hover:bg-muted/20 transition-colors",
-        onClick && "cursor-pointer",
+        "hover:bg-muted/40 transition-all duration-200 border-b border-border/50",
+        onClick && "cursor-pointer hover:shadow-sm",
         className
       )}
       onClick={onClick}
       data-testid={`row-record-${spin.id}`}
     >
-      <td className="px-6 py-4">
-        <div className="flex items-center space-x-3">
+      <td className="px-6 py-5">
+        <div className="flex items-center space-x-4">
           <AlbumArt 
             artwork={spin.artwork}
             albumName={spin.album}
             size="sm"
             showVinylEffects={true}
           />
-          <div>
-            <div className="font-medium" data-testid={`text-album-${spin.id}`}>
+          <div className="min-w-0 flex-1">
+            <div className="font-semibold text-foreground text-base truncate" data-testid={`text-album-${spin.id}`}>
               {spin.album}
             </div>
-            <div className="text-sm text-muted-foreground" data-testid={`text-artist-${spin.id}`}>
+            <div className="text-sm text-muted-foreground truncate" data-testid={`text-artist-${spin.id}`}>
               {spin.artist}
             </div>
           </div>
         </div>
       </td>
-      <td className="px-6 py-4 text-sm text-muted-foreground" data-testid={`text-pressing-${spin.id}`}>
+      <td className="px-6 py-4 text-sm text-muted-foreground hidden md:table-cell" data-testid={`text-pressing-${spin.id}`}>
         {spin.pressing}
       </td>
-      <td className="px-6 py-4 text-sm text-muted-foreground" data-testid={`text-date-${spin.id}`}>
+      <td className="px-6 py-4 text-sm text-muted-foreground hidden lg:table-cell" data-testid={`text-date-${spin.id}`}>
         {spin.date}
       </td>
-      <td className="px-6 py-4">
+      <td className="px-6 py-4 text-center">
         <span 
-          className={cn("text-lg font-poppins font-semibold", getScoreColor(spin.score))}
+          className={cn("text-xl font-poppins font-bold px-3 py-1 rounded-full inline-block min-w-[3rem]", getScoreColor(spin.score))}
           data-testid={`text-score-${spin.id}`}
         >
           {spin.score}
         </span>
       </td>
-      <td className="px-6 py-4">
+      <td className="px-6 py-4 hidden sm:table-cell">
         <Badge 
-          className={cn("text-xs font-medium", getBadgeColor(spin.badgeColor))}
+          className={cn("text-xs font-medium px-3 py-1", getBadgeColor(spin.badgeColor))}
           data-testid={`badge-${spin.id}`}
         >
           {spin.badge}

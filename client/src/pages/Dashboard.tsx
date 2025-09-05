@@ -102,21 +102,24 @@ export default function Dashboard() {
         </div>
         
         <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead className="bg-muted/50">
-              <tr className="text-left">
-                <th className="px-6 py-4 text-sm font-medium text-muted-foreground">Album</th>
-                <th className="px-6 py-4 text-sm font-medium text-muted-foreground">Pressing</th>
-                <th className="px-6 py-4 text-sm font-medium text-muted-foreground">Date</th>
-                <th className="px-6 py-4 text-sm font-medium text-muted-foreground">Score</th>
-                <th className="px-6 py-4 text-sm font-medium text-muted-foreground">Badge</th>
+          <table className="w-full table-auto">
+            <thead>
+              <tr className="text-left border-b border-border">
+                <th className="px-6 py-5 text-sm font-semibold text-foreground font-poppins">Album</th>
+                <th className="px-6 py-5 text-sm font-semibold text-foreground font-poppins hidden md:table-cell">Pressing</th>
+                <th className="px-6 py-5 text-sm font-semibold text-foreground font-poppins hidden lg:table-cell">Date</th>
+                <th className="px-6 py-5 text-sm font-semibold text-foreground font-poppins text-center">Score</th>
+                <th className="px-6 py-5 text-sm font-semibold text-foreground font-poppins hidden sm:table-cell">Badge</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
-              {mockRecentSpins.map((spin) => (
-                <Link key={spin.id} href={`/record/${spin.id}`}>
-                  <RecordRow spin={spin} />
-                </Link>
+            <tbody>
+              {mockRecentSpins.map((spin, index) => (
+                <RecordRow 
+                  key={spin.id} 
+                  spin={spin} 
+                  onClick={() => window.location.href = `/record/${spin.id}`}
+                  className={index % 2 === 0 ? "bg-muted/20" : ""}
+                />
               ))}
             </tbody>
           </table>
