@@ -106,7 +106,7 @@ export default function Landing() {
             <div className="w-12 h-12 mx-auto rounded-full bg-primary/10 flex items-center justify-center mb-6">
               <Activity className="w-6 h-6 text-primary" />
             </div>
-            <h3 className="text-xl font-poppins font-semibold mb-4">Objective Analysis</h3>
+            <h3 className="text-xl font-poppins font-semibold mb-4 text-center">Objective Analysis</h3>
             <p className="text-muted-foreground mb-4">
               Scientific measurement of wow & flutter, signal-to-noise ratio, frequency response deviation, and stereo balance.
             </p>
@@ -131,7 +131,7 @@ export default function Landing() {
             <div className="w-12 h-12 mx-auto rounded-full bg-accent/10 flex items-center justify-center mb-6">
               <Trophy className="w-6 h-6 text-accent" />
             </div>
-            <h3 className="text-xl font-poppins font-semibold mb-4">Level Up Your Listening</h3>
+            <h3 className="text-xl font-poppins font-semibold mb-4 text-center">Level Up Your Listening</h3>
             <p className="text-muted-foreground mb-4">
               Earn badges, compete with friends, and track your collection's quality over time.
             </p>
@@ -156,7 +156,7 @@ export default function Landing() {
             <div className="w-12 h-12 mx-auto rounded-full bg-success/10 flex items-center justify-center mb-6">
               <Database className="w-6 h-6 text-success" />
             </div>
-            <h3 className="text-xl font-poppins font-semibold mb-4">Discogs Integration</h3>
+            <h3 className="text-xl font-poppins font-semibold mb-4 text-center">Discogs Integration</h3>
             <p className="text-muted-foreground mb-4">
               Automatically identify pressings and compare your copy's quality against the community average.
             </p>
