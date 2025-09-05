@@ -87,7 +87,7 @@ export function BadgeCard({ badge, className }: BadgeCardProps) {
       </p>
       
       <Badge 
-        className={cn("text-xs font-medium mt-auto", colors.badge)}
+        className={cn("text-xs font-medium mt-auto mx-auto w-fit", colors.badge)}
         data-testid={`badge-status-${badge.id}`}
       >
         {badge.unlocked ? (
