@@ -51,33 +51,37 @@ export function AlbumArt({
           />
           {/* Fallback disc icon (hidden by default) */}
           <div className={cn(
-            "absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center hidden",
+            "absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 hidden",
             showVinylEffects && "vinyl-grooves"
           )}>
-            <Disc3 className={cn(
-              "text-primary flex-shrink-0",
-              size === 'sm' && "w-6 h-6",
-              size === 'md' && "w-8 h-8", 
-              size === 'lg' && "w-12 h-12",
-              size === 'xl' && "w-16 h-16",
-              showVinylEffects && "hover:spin-vinyl-fast transition-all duration-300"
-            )} />
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+              <Disc3 className={cn(
+                "text-primary",
+                size === 'sm' && "w-6 h-6",
+                size === 'md' && "w-8 h-8", 
+                size === 'lg' && "w-12 h-12",
+                size === 'xl' && "w-16 h-16",
+                showVinylEffects && "hover:spin-vinyl-fast transition-all duration-300"
+              )} />
+            </div>
           </div>
         </>
       ) : (
         /* No artwork - show vinyl disc placeholder */
         <div className={cn(
-          "absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center",
+          "absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20",
           showVinylEffects && "vinyl-grooves"
         )}>
-          <Disc3 className={cn(
-            "text-primary flex-shrink-0",
-            size === 'sm' && "w-6 h-6",
-            size === 'md' && "w-8 h-8",
-            size === 'lg' && "w-12 h-12", 
-            size === 'xl' && "w-16 h-16",
-            showVinylEffects && "spin-vinyl hover:spin-vinyl-fast transition-all duration-300"
-          )} />
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+            <Disc3 className={cn(
+              "text-primary",
+              size === 'sm' && "w-6 h-6",
+              size === 'md' && "w-8 h-8",
+              size === 'lg' && "w-12 h-12", 
+              size === 'xl' && "w-16 h-16",
+              showVinylEffects && "spin-vinyl hover:spin-vinyl-fast transition-all duration-300"
+            )} />
+          </div>
         </div>
       )}
       
