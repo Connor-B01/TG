@@ -51,37 +51,33 @@ export function AlbumArt({
           />
           {/* Fallback disc icon (hidden by default) */}
           <div className={cn(
-            "absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 hidden",
+            "absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center hidden",
             showVinylEffects && "vinyl-grooves"
           )}>
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-              <Disc3 className={cn(
-                "text-primary",
-                size === 'sm' && "w-6 h-6",
-                size === 'md' && "w-8 h-8", 
-                size === 'lg' && "w-12 h-12",
-                size === 'xl' && "w-16 h-16",
-                showVinylEffects && "hover:spin-vinyl-fast transition-all duration-300"
-              )} />
-            </div>
+            <Disc3 className={cn(
+              "text-primary z-10",
+              size === 'sm' && "w-5 h-5",
+              size === 'md' && "w-7 h-7", 
+              size === 'lg' && "w-10 h-10",
+              size === 'xl' && "w-14 h-14",
+              showVinylEffects && "hover:spin-vinyl-fast transition-all duration-300"
+            )} />
           </div>
         </>
       ) : (
         /* No artwork - show vinyl disc placeholder */
         <div className={cn(
-          "absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20",
+          "w-full h-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center relative",
           showVinylEffects && "vinyl-grooves"
         )}>
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-            <Disc3 className={cn(
-              "text-primary",
-              size === 'sm' && "w-6 h-6",
-              size === 'md' && "w-8 h-8",
-              size === 'lg' && "w-12 h-12", 
-              size === 'xl' && "w-16 h-16",
-              showVinylEffects && "spin-vinyl hover:spin-vinyl-fast transition-all duration-300"
-            )} />
-          </div>
+          <Disc3 className={cn(
+            "text-primary z-10",
+            size === 'sm' && "w-5 h-5",
+            size === 'md' && "w-7 h-7",
+            size === 'lg' && "w-10 h-10", 
+            size === 'xl' && "w-14 h-14",
+            showVinylEffects && "spin-vinyl hover:spin-vinyl-fast transition-all duration-300"
+          )} />
         </div>
       )}
       
