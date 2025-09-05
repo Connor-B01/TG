@@ -59,9 +59,9 @@ export default function Connect() {
                     : 'bg-muted text-muted-foreground'
                 }`}>
                   {step.status === 'completed' ? (
-                    <Check className="w-4 h-4" />
+                    <Check className="w-4 h-4 score-bounce" />
                   ) : step.status === 'in-progress' ? (
-                    step.id
+                    <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
                     step.id
                   )}

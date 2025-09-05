@@ -59,8 +59,10 @@ export default function Dashboard() {
 
       {/* Score Gauge Section */}
       <div className="text-center mb-12">
-        <ScoreGauge score={mockCurrentScore} />
-        <h2 className="text-2xl font-poppins font-bold mt-4 mb-2" data-testid="text-current-album">
+        <div className="mb-4">
+          <ScoreGauge score={mockCurrentScore} />
+        </div>
+        <h2 className="text-2xl font-poppins font-bold mt-4 mb-2 hover:text-primary transition-colors duration-300 cursor-default" data-testid="text-current-album">
           {mockCurrentRecord.title}
         </h2>
         <p className="text-muted-foreground" data-testid="text-current-artist">

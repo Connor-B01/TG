@@ -30,9 +30,9 @@ export function ScoreGauge({ score, className, size = 'lg', animated = true }: S
   };
 
   return (
-    <div className={cn("relative inline-block", sizeClasses[size], className)}>
+    <div className={cn("relative inline-block vinyl-lift", sizeClasses[size], className)}>
       <svg 
-        className="transform -rotate-90 w-full h-full" 
+        className="transform -rotate-90 w-full h-full groove-glow" 
         viewBox="0 0 200 200"
         data-testid="score-gauge"
       >

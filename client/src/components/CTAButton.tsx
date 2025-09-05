@@ -32,7 +32,7 @@ export function CTAButton({
   };
 
   const baseClasses = cn(
-    "rounded-2xl font-poppins font-semibold transition-all duration-300",
+    "rounded-2xl font-poppins font-semibold transition-all duration-300 button-press",
     sizeClasses[size],
     variantClasses[variant],
     className

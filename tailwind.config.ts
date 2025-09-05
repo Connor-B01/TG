@@ -96,12 +96,44 @@ export default {
           from: { transform: "rotate(0deg)" },
           to: { transform: "rotate(360deg)" },
         },
+        "spin-vinyl-fast": {
+          from: { transform: "rotate(0deg)" },
+          to: { transform: "rotate(360deg)" },
+        },
+        "wobble-needle": {
+          "0%, 100%": { transform: "rotate(-2deg)" },
+          "50%": { transform: "rotate(2deg)" },
+        },
+        "vinyl-lift": {
+          "0%": { 
+            transform: "translateY(0px) scale(1)",
+            boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)"
+          },
+          "100%": { 
+            transform: "translateY(-4px) scale(1.02)",
+            boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 10px 10px -5px rgb(0 0 0 / 0.04)"
+          }
+        },
+        "score-bounce": {
+          "0%, 20%, 50%, 80%, 100%": { transform: "translateY(0)" },
+          "40%": { transform: "translateY(-8px)" },
+          "60%": { transform: "translateY(-4px)" }
+        },
+        "groove-glow": {
+          "0%, 100%": { boxShadow: "0 0 5px hsl(var(--primary) / 0.3)" },
+          "50%": { boxShadow: "0 0 20px hsl(var(--primary) / 0.6), 0 0 30px hsl(var(--primary) / 0.4)" }
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "pulse-score": "pulse-score 2s infinite",
         "spin-vinyl": "spin-vinyl 20s linear infinite",
+        "spin-vinyl-fast": "spin-vinyl-fast 2s linear infinite",
+        "wobble-needle": "wobble-needle 3s ease-in-out infinite",
+        "vinyl-lift": "vinyl-lift 0.3s ease-out forwards",
+        "score-bounce": "score-bounce 1s ease-in-out",
+        "groove-glow": "groove-glow 2s ease-in-out infinite",
       },
     },
   },

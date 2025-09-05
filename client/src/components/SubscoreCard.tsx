@@ -66,7 +66,7 @@ export function SubscoreCard({ subscore, className }: SubscoreCardProps) {
   return (
     <Card 
       className={cn(
-        "p-6 hover:border-primary/20 transition-colors cursor-pointer",
+        "p-6 hover:border-primary/20 transition-colors cursor-pointer vinyl-lift",
         className
       )}
       data-testid={`card-subscore-${subscore.id}`}

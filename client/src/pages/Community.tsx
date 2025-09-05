@@ -43,7 +43,7 @@ export default function Community() {
                 {mockFriendsLeaderboard.map((friend, index) => (
                   <div 
                     key={friend.id} 
-                    className="flex items-center space-x-4 p-4 bg-muted/20 rounded-xl hover:bg-muted/30 transition-colors"
+                    className="flex items-center space-x-4 p-4 bg-muted/20 rounded-xl hover:bg-muted/30 transition-all duration-300 vinyl-lift cursor-pointer"
                     data-testid={`row-friend-${friend.id}`}
                   >
                     <div className={`flex items-center justify-center w-8 h-8 rounded-full font-poppins font-bold text-sm ${
@@ -83,9 +83,9 @@ export default function Community() {
                 {mockGlobalLeaderboard.map((user, index) => (
                   <div 
                     key={user.id}
-                    className={`flex items-center space-x-4 p-4 rounded-xl transition-colors ${
+                    className={`flex items-center space-x-4 p-4 rounded-xl transition-all duration-300 vinyl-lift cursor-pointer ${
                       index === 0 
-                        ? 'bg-gradient-to-r from-accent/10 to-primary/10 border border-accent/20' 
+                        ? 'bg-gradient-to-r from-accent/10 to-primary/10 border border-accent/20 groove-glow' 
                         : 'bg-muted/20 hover:bg-muted/30'
                     }`}
                     data-testid={`row-global-${user.id}`}

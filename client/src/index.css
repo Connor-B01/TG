@@ -132,6 +132,80 @@
   animation: spin-vinyl 20s linear infinite;
 }
 
+@keyframes spin-vinyl-fast {
+  from { 
+    transform: rotate(0deg); 
+  }
+  to { 
+    transform: rotate(360deg); 
+  }
+}
+
+.spin-vinyl-fast {
+  animation: spin-vinyl-fast 2s linear infinite;
+}
+
+@keyframes wobble-needle {
+  0%, 100% { 
+    transform: rotate(-2deg); 
+  }
+  50% { 
+    transform: rotate(2deg); 
+  }
+}
+
+.wobble-needle {
+  animation: wobble-needle 3s ease-in-out infinite;
+}
+
+@keyframes vinyl-lift {
+  0% { 
+    transform: translateY(0px) scale(1);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  }
+  100% { 
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 10px 10px -5px rgb(0 0 0 / 0.04);
+  }
+}
+
+.vinyl-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vinyl-lift:hover {
+  animation: vinyl-lift 0.3s ease-out forwards;
+}
+
+@keyframes score-bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-8px);
+  }
+  60% {
+    transform: translateY(-4px);
+  }
+}
+
+.score-bounce {
+  animation: score-bounce 1s ease-in-out;
+}
+
+@keyframes groove-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px hsl(var(--primary) / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.6), 0 0 30px hsl(var(--primary) / 0.4);
+  }
+}
+
+.groove-glow {
+  animation: groove-glow 2s ease-in-out infinite;
+}
+
 @keyframes skeleton-loading {
   0% { 
     opacity: 1; 
@@ -151,6 +225,37 @@
     hsl(var(--muted) / 0.5) 50%, 
     hsl(var(--muted)) 75%);
   background-size: 200% 100%;
+}
+
+/* Vinyl record grooves effect */
+@keyframes vinyl-grooves {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.vinyl-grooves {
+  background: conic-gradient(
+    from 0deg,
+    hsl(var(--muted) / 0.1) 0deg,
+    hsl(var(--muted) / 0.2) 90deg,
+    hsl(var(--muted) / 0.1) 180deg,
+    hsl(var(--muted) / 0.2) 270deg,
+    hsl(var(--muted) / 0.1) 360deg
+  );
+  animation: vinyl-grooves 20s linear infinite;
+}
+
+/* Button press effect */
+.button-press {
+  transition: all 0.1s ease-in-out;
+}
+
+.button-press:active {
+  transform: scale(0.95);
 }
 
 .hide-scrollbar {

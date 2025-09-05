@@ -67,7 +67,7 @@ export function BadgeCard({ badge, className }: BadgeCardProps) {
   return (
     <Card 
       className={cn(
-        "rounded-2xl border-2 p-6 text-center relative overflow-hidden transition-all hover:shadow-lg",
+        "rounded-2xl border-2 p-6 text-center relative overflow-hidden transition-all hover:shadow-lg vinyl-lift",
         colors.card,
         className
       )}

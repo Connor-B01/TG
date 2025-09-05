@@ -45,10 +45,10 @@ export function RecordRow({ spin, onClick, className }: RecordRowProps) {
       <td className="px-6 py-4">
         <div className="flex items-center space-x-3">
           <div className={cn(
-            "w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 bg-gradient-to-br",
+            "w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 bg-gradient-to-br vinyl-lift cursor-pointer",
             getAlbumGradient(spin.score)
           )}>
-            <Disc3 className="w-6 h-6 text-primary" />
+            <Disc3 className="w-6 h-6 text-primary spin-vinyl" />
           </div>
           <div>
             <div className="font-medium" data-testid={`text-album-${spin.id}`}>

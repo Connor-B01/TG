@@ -12,8 +12,10 @@ export default function Landing() {
         <div className="text-center max-w-4xl mx-auto relative z-10">
           {/* Animated vinyl record background */}
           <div className="absolute inset-0 flex items-center justify-center opacity-10">
-            <div className="w-96 h-96 rounded-full border-4 border-muted spin-vinyl">
-              <div className="w-full h-full rounded-full bg-gradient-to-br from-primary/20 to-accent/20"></div>
+            <div className="w-96 h-96 rounded-full border-4 border-muted spin-vinyl vinyl-grooves">
+              <div className="w-full h-full rounded-full bg-gradient-to-br from-primary/20 to-accent/20 vinyl-grooves">
+                <div className="w-20 h-20 rounded-full bg-muted/50 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+              </div>
             </div>
           </div>
           
